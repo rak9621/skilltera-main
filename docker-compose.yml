@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./skilltera_backend
+      dockerfile: Dockerfile
+    container_name: skilltera-backend
+    env_file:
+      - ./skilltera_backend/.env
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      CLIENT_URL: http://localhost
+    ports:
+      - "5001:5001"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./skilltera_modern
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+    container_name: skilltera-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
